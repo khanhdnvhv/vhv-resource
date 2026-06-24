@@ -14,6 +14,10 @@ import { SkillGapAnalysis } from './pages/SkillGapAnalysis';
 import { WhatIfScenario } from './pages/WhatIfScenario';
 import { ResourceCalendar } from './pages/ResourceCalendar';
 
+// Match the Vite `base` so routing works under /vhv-resource/ on GitHub Pages
+// and at / during local dev.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 export const router = createBrowserRouter([
   { path: '/login', Component: LoginPage },
   {
@@ -38,4 +42,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+], { basename });
